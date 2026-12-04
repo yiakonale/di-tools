@@ -1,0 +1,5 @@
+* text=auto
+*.yml  text eol=lf
+*.json text eol=lf
+*.m    text
+*.mltbx binary

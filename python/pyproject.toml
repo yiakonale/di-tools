@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyditools"                      # PyPI name (decision 56); import package and CLI are `pydi`
+version = "0.0.1.dev0"
+description = "Starting-point design calculators for drive inverters: switch selection, gate driver, discharge resistor, loss map, drive cycle"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "yiakonale" }]
+keywords = ["power electronics", "inverter", "gate driver", "SiC", "IGBT"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = ["jsonschema>=4.18"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+pydi = "pydi.cli:main"
+
+[project.urls]
+Source = "https://github.com/yiakonale/di-tools"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydi"]
+
+# The language-neutral contract assets live at the repository root, shared with the MATLAB tools.
+[tool.hatch.build.targets.wheel.force-include]
+"../docs/contract" = "pydi/_assets/contract"
+"../tools" = "pydi/_assets/tools"
+
+[tool.hatch.build.targets.sdist.force-include]
+"../docs/contract" = "_assets/contract"
+"../tools" = "_assets/tools"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

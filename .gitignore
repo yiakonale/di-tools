@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+# MATLAB
+matlab/build/
+*.asv
+results/
+.DS_Store
+Thumbs.db
+matlab/.buildtool/

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yiakonale/di-tools/docs/contract/results.schema.json",
+  "title": "di-tools results.json",
+  "type": "object",
+  "required": ["tool", "schema_version", "outputs", "warnings", "bench_points"],
+  "properties": {
+    "tool": { "type": "string" },
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["unit", "confirm_by"],
+        "anyOf": [ { "required": ["value"] }, { "required": ["min", "max"] } ],
+        "properties": {
+          "value": { "type": ["number", "string", "boolean"] },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "unit": { "type": "string" },
+          "confirm_by": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "bench_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "params"],
+        "properties": { "label": { "type": "string" }, "params": { "type": "object" } }
+      }
+    }
+  }
+}
