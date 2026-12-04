@@ -6,12 +6,13 @@ from closed-form equations, with a "confirm by" note on every output and a short
 test points. They are estimators for a first design, not a replacement for the bench.
 
 Pre-alpha: the contract, layout, tests and packaging are in place; no tool is released yet.
+switch-select has its first code, the seed below, not yet on the contract.
 
 ## Tools
 
 | Tool | Estimates | Language | State |
 |---|---|---|---|
-| switch-select | Power module screening: losses, junction temperature, cost, area | Python | next |
+| switch-select | Power module screening: losses, junction temperature, cost, area | Python | seed ([`tools/switch-select`](tools/switch-select)) |
 | gate-driver-calc | Gate resistor, driver peak current and dissipation | MATLAB | planned |
 | disch-res-calc | Discharge resistor against a rule entered as inputs | MATLAB | planned |
 | loss-map-calc | Inverter loss map over the torque-speed plane | MATLAB | planned |
@@ -69,4 +70,10 @@ fictional example.
 
 - Python: `pip install -e "python[test]"`, then `pytest python/tests`.
 - MATLAB: `cd matlab`, then `buildtool` (code issues and tests) or `buildtool package`.
+- switch-select seed: `pip install -e "python[test,switch-select]"` (add `extract` for the datasheet
+  chart readers).
 - CI runs both on GitHub's runners, plus a secret scan.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).

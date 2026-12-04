@@ -11,4 +11,5 @@ tools/<tool>/
   golden/<case>/        config.json, expected.json and the working (the first case is the default config)
 ```
 
-None yet. switch-select (Python) comes first; the MATLAB calculators follow, each from its spec.
+switch-select (Python) comes first, so far as a seed (see its README); the MATLAB calculators follow,
+each from its spec.

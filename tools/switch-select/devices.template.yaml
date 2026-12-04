@@ -1,0 +1,59 @@
+# Device database schema. One list entry per module. Copy an entry, fill from the datasheet.
+# All electrical values are PER SWITCH (one MOSFET/IGBT position), typical values at the gate voltage you will drive.
+# Temperature-keyed tables {tj_c: value} are linearly interpolated (clamped at the ends).
+
+devices:
+  - id: PART_NUMBER
+    vendor: Infineon | Wolfspeed | ST | Navitas | ...
+    tech: sic_mosfet            # sic_mosfet | si_igbt
+    package_type: half_bridge   # half_bridge | sixpack
+    package: EasyDUAL 1B        # free text
+    legs_per_module: 1          # 1 for half-bridge, 3 for six-pack
+    # Module fields for the layout screen (or from a parts CSV named in the config):
+    # topology: half_bridge       # free text, e.g. sixpack, sixpack_open_emitter
+    # package_class: Easy 1B      # matched against the layout rules
+    # ac_edge: short              # where the AC terminals sit, in the rules' terms
+    dims_mm: [62.8, 33.8, 12.0] # L, W, H of the housing (outline drawing)
+    price: 0.0                  # unit price, in cost.currency from the config (currency set in the config)
+    price_note: "source, qty, YYYY-MM"
+    v_rating: 1200
+    i_nom_a: 0                  # I_DN / I_C,nom
+    i_rm_a: 0                   # repetitive peak current I_DRM / I_CRM (checked against peak phase current)
+    tvj_op_max_c: 175           # max operating junction temperature (Tvj,op), NOT the absolute max if different
+    vgs_on_v: 18                # gate voltage the datasheet values below are taken at
+    datasheet_rev: ""
+
+    # ---------------- SiC MOSFET conduction ----------------
+    rds_on_mohm: {25: 0.0, 175: 0.0}   # R_DS(on) vs Tj at ~I_nom (add 150 if given)
+    vsd_v: {25: 0.0, 175: 0.0}         # body-diode V_SD at Vgs off, ~I_nom (dead-time conduction); optional
+
+    # ---------------- Si IGBT conduction (delete for MOSFETs) ----------------
+    # Linearize the Vce(Ic) output curve near the operating range: Vce = vce0 + rce*Ic
+    # vce0_v: {25: 0.0, 150: 0.0}
+    # rce_mohm: {25: 0.0, 150: 0.0}
+    # vf0_v: {25: 0.0, 150: 0.0}        # diode VF = vf0 + rf*IF
+    # rf_mohm: {25: 0.0, 150: 0.0}
+
+    # ---------------- Switching energies ----------------
+    # One table per junction temperature the datasheet gives. Energies per single event, in mJ.
+    # Read off the E vs I_D curve at the datasheet's V_ref and Rg.
+    sw_tables:
+      - tj_c: 175
+        v_ref: 600
+        rg_on_ohm: 0.0
+        rg_off_ohm: 0.0
+        i_a:     [0, 0, 0, 0]
+        eon_mj:  [0, 0, 0, 0]
+        eoff_mj: [0, 0, 0, 0]
+        err_mj:  [0, 0, 0, 0]     # diode reverse recovery (IGBT FWD, or SiC body diode if listed separately); zeros if included in Eon
+    kv_on: 1.0       # E_on  scales as (Vdc/V_ref)^kv  (SiC ~1.0-1.3, IGBT ~1.2-1.4)
+    kv_off: 1.0
+    kv_rr: 0.6
+
+    # ---------------- Thermal ----------------
+    rth_jc_kpw: 0.0               # junction-to-case (or junction-to-heatsink if that is all that's given; note it)
+    rth_jc_diode_kpw: 0.0         # IGBT only: freewheeling diode Rth
+    rth_note: "R_thJH with 20 um TIM, lambda = 1 W/mK"
+    # Optional Foster model (r_i in K/W, tau_i in s). If absent, Zth(t) = Rth (conservative for t ~ 1 s).
+    # zth_foster: {r: [0, 0, 0, 0], tau: [0, 0, 0, 0]}
+    # zth_foster_diode: {r: [...], tau: [...]}

@@ -1,0 +1,2 @@
+package_class,configuration,allowed_ac_edge,why
+Example 1,half_bridge,short,fictional rule: AC on a short side so the modules sit side by side

@@ -1,0 +1,68 @@
+# FICTIONAL devices for pipeline testing only. Numbers are plausible-looking but NOT from any datasheet.
+devices:
+  - id: FAKE-SiC-HB-10m
+    vendor: Example
+    tech: sic_mosfet
+    package_type: half_bridge
+    legs_per_module: 1
+    dims_mm: [62.8, 33.8, 12.0]
+    price: 100
+    i_nom_a: 100
+    i_rm_a: 200
+    tvj_op_max_c: 175
+    rds_on_mohm: {25: 10, 175: 17}
+    vsd_v: {25: 4.2, 175: 3.8}
+    sw_tables:
+      - {tj_c: 175, v_ref: 600, i_a: [25, 50, 100, 150], eon_mj: [0.35, 0.7, 1.6, 2.8], eoff_mj: [0.1, 0.2, 0.45, 0.8], err_mj: [0, 0, 0, 0]}
+    rth_jc_kpw: 0.45
+    zth_foster: {r: [0.05, 0.15, 0.2, 0.05], tau: [0.0005, 0.005, 0.05, 0.3]}
+  - id: FAKE-SiC-HB-20m
+    vendor: Example
+    tech: sic_mosfet
+    package_type: half_bridge
+    legs_per_module: 1
+    dims_mm: [62.8, 33.8, 12.0]
+    price: 70
+    i_nom_a: 60
+    i_rm_a: 150
+    tvj_op_max_c: 175
+    rds_on_mohm: {25: 20, 175: 34}
+    vsd_v: {25: 4.2, 175: 3.8}
+    sw_tables:
+      - {tj_c: 175, v_ref: 600, i_a: [20, 40, 80, 120], eon_mj: [0.25, 0.5, 1.2, 2.1], eoff_mj: [0.06, 0.13, 0.3, 0.55], err_mj: [0, 0, 0, 0]}
+    rth_jc_kpw: 0.8
+  - id: FAKE-SiC-6P-15m
+    vendor: Example
+    tech: sic_mosfet
+    package_type: sixpack
+    legs_per_module: 3
+    dims_mm: [62.8, 56.7, 12.0]
+    price: 250
+    i_nom_a: 75
+    i_rm_a: 150
+    tvj_op_max_c: 175
+    rds_on_mohm: {25: 15, 175: 26}
+    vsd_v: {25: 4.2, 175: 3.8}
+    sw_tables:
+      - {tj_c: 175, v_ref: 600, i_a: [25, 50, 75, 150], eon_mj: [0.3, 0.6, 0.95, 2.4], eoff_mj: [0.08, 0.16, 0.25, 0.6], err_mj: [0, 0, 0, 0]}
+    rth_jc_kpw: 0.6
+  - id: FAKE-IGBT-6P-75A
+    vendor: Example
+    tech: si_igbt
+    package_type: sixpack
+    legs_per_module: 3
+    dims_mm: [62.8, 56.7, 12.0]
+    price: 120
+    i_nom_a: 75
+    i_rm_a: 150
+    tvj_op_max_c: 175
+    vce0_v: {25: 0.9, 150: 0.8}
+    rce_mohm: {25: 8, 150: 13}
+    vf0_v: {25: 1.0, 150: 0.85}
+    rf_mohm: {25: 7, 150: 10}
+    sw_tables:
+      - {tj_c: 150, v_ref: 600, i_a: [25, 50, 75, 150], eon_mj: [1.8, 3.5, 5.5, 12], eoff_mj: [2.0, 3.6, 5.0, 9], err_mj: [1.5, 2.4, 3.0, 4.2]}
+    kv_on: 1.3
+    kv_off: 1.3
+    rth_jc_kpw: 0.55
+    rth_jc_diode_kpw: 0.8

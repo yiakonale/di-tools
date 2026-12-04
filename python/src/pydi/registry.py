@@ -25,6 +25,8 @@ def all_tools() -> dict[str, Tool]:
     found: dict[str, Tool] = {}
     for info in pkgutil.iter_modules(_tools_pkg.__path__):
         mod = importlib.import_module(f"{_tools_pkg.__name__}.{info.name}")
+        if not hasattr(mod, "NAME"):    # a seed not yet on the contract (switch_select): not a runnable tool
+            continue
         found[mod.NAME] = Tool(mod.NAME, mod.SCHEMA_VERSION, _schema_for(mod.NAME), mod.run)
     found.update(_extra)
     return found

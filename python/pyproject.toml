@@ -7,6 +7,7 @@ name = "pyditools"                      # PyPI name (decision 56); import packag
 version = "0.0.1.dev0"
 description = "Starting-point design calculators for drive inverters: switch selection, gate driver, discharge resistor, loss map, drive cycle"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "yiakonale" }]
 keywords = ["power electronics", "inverter", "gate driver", "SiC", "IGBT"]
@@ -20,6 +21,9 @@ dependencies = ["jsonschema>=4.18"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+# switch-select seed: the sweep model and plots, and the datasheet chart readers
+switch-select = ["numpy>=1.26", "pyyaml>=6", "matplotlib>=3.8"]
+extract = ["numpy>=1.26", "pdfplumber>=0.11", "pypdfium2>=4.30", "pillow>=10", "scipy>=1.11"]
 
 [project.scripts]
 pydi = "pydi.cli:main"
@@ -32,10 +36,12 @@ packages = ["src/pydi"]
 
 # The language-neutral contract assets live at the repository root, shared with the MATLAB tools.
 [tool.hatch.build.targets.wheel.force-include]
+"../LICENSE" = "pydi/LICENSE"
 "../docs/contract" = "pydi/_assets/contract"
 "../tools" = "pydi/_assets/tools"
 
 [tool.hatch.build.targets.sdist.force-include]
+"../LICENSE" = "LICENSE"
 "../docs/contract" = "_assets/contract"
 "../tools" = "_assets/tools"
 

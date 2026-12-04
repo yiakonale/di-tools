@@ -1,0 +1,5 @@
+device_id,topology,package_class,ac_edge,unit_price
+FAKE-SiC-HB-10m,half_bridge,Example 1,short,100
+FAKE-SiC-HB-20m,half_bridge,Example 1,long,70
+FAKE-SiC-6P-15m,sixpack,Example 2,,250
+FAKE-IGBT-6P-75A,sixpack,Example 2,,120

@@ -1,0 +1,39 @@
+# FICTIONAL example: an illustrative dual-inverter design point for trying the sweep, not a real requirement.
+# Units: V, A, Hz, s, degC. Currents are phase quantities; the sweep derives per-switch values.
+system:
+  v_dc: 600
+  n_inverters: 2
+  phases_per_inverter: 3
+  f_sw_hz: [20000]
+  t_dead_s: 200.0e-9
+loss_eval:
+  tj_c: 125
+operating_points:
+  continuous: {i_ph_rms: 50.0, m: 0.9, pf: 0.9}
+  peak: {i_ph_rms: 100.0, m: 0.9, pf: 0.9}
+transient:
+  i_ph_rms: 100.0
+  duration_s: 1.0
+  t_case_c: 65
+  t_ref_c: {case: 65, heatsink: 65, fluid: 60}
+  tj_margin_c: 0
+  modes: [rotating, locked]
+  locked_duty: 0.5
+  locked_duration_s: 0.05
+  tau_ch_s: 0.7
+  loss_at_tj: iterate
+cost:
+  currency: EUR
+  system_adders_per_w_loss: {cooling: 0.0, battery_energy: 0.0}
+  fixed_per_module: 0.0
+die_screen:
+  require_i_rm: true
+  require_transient: true
+  min_i_nom_a: 0
+  min_v_rating: 1200
+pareto:
+  objectives: [loss_cont_w, area_mm2, bom_cost]
+  require_transient_pass: true
+parts: parts.csv
+layout_screen:
+  rules: layout_rules.csv
