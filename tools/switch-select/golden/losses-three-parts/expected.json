@@ -1,0 +1,29 @@
+{
+  "tolerance": {
+    "relative": 0.0001
+  },
+  "note": "computed by working.py from MODEL.md's closed-form equations; see working.md",
+  "outputs": {
+    "FICTIONAL-SIC-HB-A.conduction_loss_continuous": 210.0,
+    "FICTIONAL-SIC-HB-A.switching_loss_continuous": 111.028468,
+    "FICTIONAL-SIC-HB-A.dead_time_loss_continuous": 8.210885,
+    "FICTIONAL-SIC-HB-A.loss_continuous": 329.239353,
+    "FICTIONAL-SIC-HB-A.efficiency_continuous": 99.36535,
+    "FICTIONAL-SIC-HB-A.n_modules": 6,
+    "FICTIONAL-SIC-HB-A.bom_cost": 600.0,
+    "FICTIONAL-SIC-6P-C.conduction_loss_continuous": 180.0,
+    "FICTIONAL-SIC-6P-C.switching_loss_continuous": 127.610966,
+    "FICTIONAL-SIC-6P-C.dead_time_loss_continuous": 9.723416,
+    "FICTIONAL-SIC-6P-C.loss_continuous": 317.334382,
+    "FICTIONAL-SIC-6P-C.efficiency_continuous": 99.388158,
+    "FICTIONAL-SIC-6P-C.n_modules": 2,
+    "FICTIONAL-SIC-6P-C.bom_cost": 500.0,
+    "FICTIONAL-IGBT-6P-B.conduction_loss_continuous": 398.333065,
+    "FICTIONAL-IGBT-6P-B.switching_loss_continuous": 954.208769,
+    "FICTIONAL-IGBT-6P-B.dead_time_loss_continuous": 0.0,
+    "FICTIONAL-IGBT-6P-B.loss_continuous": 1352.541833,
+    "FICTIONAL-IGBT-6P-B.efficiency_continuous": 97.44324,
+    "FICTIONAL-IGBT-6P-B.n_modules": 2,
+    "FICTIONAL-IGBT-6P-B.bom_cost": 240.0
+  }
+}

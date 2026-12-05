@@ -11,5 +11,6 @@ tools/<tool>/
   golden/<case>/        config.json, expected.json and the working (the first case is the default config)
 ```
 
-switch-select (Python) comes first, so far as a seed (see its README); the MATLAB calculators follow,
-each from its spec.
+switch-select (Python) is the first tool on the contract. Its spec is `MODEL.md` rather than a half-page
+`spec.md`, because it is a screening model rather than a calculator. Its golden cases cover the closed-form
+parts (losses, geometry, cost). The MATLAB calculators follow, each from its spec.

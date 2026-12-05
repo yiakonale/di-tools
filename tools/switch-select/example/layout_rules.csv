@@ -1,2 +1,5 @@
-package_class,configuration,allowed_ac_edge,why
-Example 1,half_bridge,short,fictional rule: AC on a short side so the modules sit side by side
+configuration,ac_edge,arrangement,why
+half_bridge,short,side_by_side,AC on a short side: three modules side by side
+half_bridge,long,end_to_end,AC on a long side: three modules end to end
+half_bridge,centre,pending,AC in the middle: no arrangement chosen
+sixpack,,single,a six-pack is one module

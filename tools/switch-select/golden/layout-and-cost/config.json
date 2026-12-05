@@ -1,0 +1,449 @@
+{
+  "tool": "switch-select",
+  "schema_version": 1,
+  "name": "Golden case 2: array geometry, cost and the array-length screen (FICTIONAL, not from any datasheet)",
+  "inputs": {
+    "system": {
+      "v_dc": 600,
+      "n_inverters": 2,
+      "phases_per_inverter": 3,
+      "f_sw_hz": 20000,
+      "t_dead_s": 2e-07
+    },
+    "loss_eval": {
+      "tj_c": 125
+    },
+    "operating_points": {
+      "continuous": {
+        "i_ph_rms": 50.0,
+        "m": 0.9,
+        "pf": 0.9
+      },
+      "peak": {
+        "i_ph_rms": 100.0,
+        "m": 0.9,
+        "pf": 0.9
+      }
+    },
+    "transient": {
+      "i_ph_rms": 100.0,
+      "duration_s": 1.0,
+      "t_case_c": 65,
+      "t_ref_offset_c": {
+        "case": 0,
+        "heatsink": 0,
+        "fluid": -5
+      },
+      "tj_margin_c": 0,
+      "modes": [
+        "rotating"
+      ],
+      "info_modes": [
+        "locked"
+      ],
+      "locked_duty": 0.5,
+      "locked_duration_s": 0.05,
+      "tau_ch_s": 0.7,
+      "loss_at_tj": "iterate"
+    },
+    "cost": {
+      "currency": "EUR",
+      "system_adders_per_w_loss": {
+        "cooling": 0.0,
+        "battery_energy": 0.0
+      },
+      "fixed_per_module": 0.0
+    },
+    "die_screen": {
+      "require_i_rm": true,
+      "require_transient": true,
+      "min_i_nom_a": 0,
+      "min_v_rating": 1200
+    },
+    "screens": {
+      "max_loss_w": null,
+      "max_array_length_mm": 150,
+      "max_bbox_area_mm2": null,
+      "max_bom_cost": null
+    },
+    "pareto": {
+      "objectives": [
+        "loss_cont_w",
+        "bbox_area_mm2",
+        "bom_cost"
+      ],
+      "require_transient_pass": true
+    },
+    "package_outlines": [
+      {
+        "package_class": "Example 1",
+        "outline_length_mm": 62.8,
+        "outline_width_mm": 33.8,
+        "package_style": "fictional"
+      },
+      {
+        "package_class": "Example 2",
+        "outline_length_mm": 62.8,
+        "outline_width_mm": 56.7,
+        "package_style": "fictional"
+      },
+      {
+        "package_class": "Example 3",
+        "outline_length_mm": 107.5,
+        "outline_width_mm": 45.0,
+        "package_style": "fictional"
+      }
+    ],
+    "layout_rules": [
+      {
+        "configuration": "half_bridge",
+        "ac_edge": "short",
+        "arrangement": "side_by_side",
+        "why": "AC on a short side: three modules side by side"
+      },
+      {
+        "configuration": "half_bridge",
+        "ac_edge": "long",
+        "arrangement": "end_to_end",
+        "why": "AC on a long side: three modules end to end"
+      },
+      {
+        "configuration": "half_bridge",
+        "ac_edge": "centre",
+        "arrangement": "pending",
+        "why": "AC in the middle: no arrangement chosen"
+      },
+      {
+        "configuration": "sixpack",
+        "ac_edge": "",
+        "arrangement": "single",
+        "why": "a six-pack is one module"
+      }
+    ],
+    "devices": [
+      {
+        "id": "FICTIONAL-SIC-HB-A",
+        "vendor": "Example (fictional)",
+        "v_rating": 1200,
+        "kv_on": 1.0,
+        "kv_off": 1.0,
+        "kv_rr": 0.6,
+        "tech": "sic_mosfet",
+        "package_type": "half_bridge",
+        "legs_per_module": 1,
+        "dims_mm": [
+          62.8,
+          33.8,
+          12.0
+        ],
+        "price": 100.0,
+        "i_nom_a": 100,
+        "i_rm_a": 200,
+        "tvj_op_max_c": 175,
+        "rds_on_mohm": {
+          "25": 10,
+          "175": 16
+        },
+        "vsd_v": {
+          "25": 4.0,
+          "175": 3.7
+        },
+        "sw_tables": [
+          {
+            "tj_c": 125,
+            "v_ref": 600,
+            "i_a": [
+              20,
+              60,
+              100,
+              140
+            ],
+            "eon_mj": [
+              0.44,
+              0.92,
+              1.4,
+              1.88
+            ],
+            "eoff_mj": [
+              0.11,
+              0.23,
+              0.35,
+              0.47
+            ],
+            "err_mj": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "rth_jc_kpw": 0.45,
+        "rth_ref": "heatsink",
+        "zth_foster": {
+          "r": [
+            0.05,
+            0.15,
+            0.2,
+            0.05
+          ],
+          "tau": [
+            0.0005,
+            0.005,
+            0.05,
+            0.3
+          ]
+        },
+        "package_class": "Example 1",
+        "ac_edge": "short",
+        "topology": "half_bridge"
+      },
+      {
+        "id": "FICTIONAL-SIC-HB-A-LONG",
+        "vendor": "Example (fictional)",
+        "v_rating": 1200,
+        "kv_on": 1.0,
+        "kv_off": 1.0,
+        "kv_rr": 0.6,
+        "tech": "sic_mosfet",
+        "package_type": "half_bridge",
+        "legs_per_module": 1,
+        "dims_mm": [
+          62.8,
+          33.8,
+          12.0
+        ],
+        "price": 100.0,
+        "i_nom_a": 100,
+        "i_rm_a": 200,
+        "tvj_op_max_c": 175,
+        "rds_on_mohm": {
+          "25": 10,
+          "175": 16
+        },
+        "vsd_v": {
+          "25": 4.0,
+          "175": 3.7
+        },
+        "sw_tables": [
+          {
+            "tj_c": 125,
+            "v_ref": 600,
+            "i_a": [
+              20,
+              60,
+              100,
+              140
+            ],
+            "eon_mj": [
+              0.44,
+              0.92,
+              1.4,
+              1.88
+            ],
+            "eoff_mj": [
+              0.11,
+              0.23,
+              0.35,
+              0.47
+            ],
+            "err_mj": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "rth_jc_kpw": 0.45,
+        "rth_ref": "heatsink",
+        "zth_foster": {
+          "r": [
+            0.05,
+            0.15,
+            0.2,
+            0.05
+          ],
+          "tau": [
+            0.0005,
+            0.005,
+            0.05,
+            0.3
+          ]
+        },
+        "package_class": "Example 1",
+        "ac_edge": "long",
+        "topology": "half_bridge"
+      },
+      {
+        "id": "FICTIONAL-SIC-HB-A-CENTRE",
+        "vendor": "Example (fictional)",
+        "v_rating": 1200,
+        "kv_on": 1.0,
+        "kv_off": 1.0,
+        "kv_rr": 0.6,
+        "tech": "sic_mosfet",
+        "package_type": "half_bridge",
+        "legs_per_module": 1,
+        "dims_mm": [
+          62.8,
+          33.8,
+          12.0
+        ],
+        "price": 100.0,
+        "i_nom_a": 100,
+        "i_rm_a": 200,
+        "tvj_op_max_c": 175,
+        "rds_on_mohm": {
+          "25": 10,
+          "175": 16
+        },
+        "vsd_v": {
+          "25": 4.0,
+          "175": 3.7
+        },
+        "sw_tables": [
+          {
+            "tj_c": 125,
+            "v_ref": 600,
+            "i_a": [
+              20,
+              60,
+              100,
+              140
+            ],
+            "eon_mj": [
+              0.44,
+              0.92,
+              1.4,
+              1.88
+            ],
+            "eoff_mj": [
+              0.11,
+              0.23,
+              0.35,
+              0.47
+            ],
+            "err_mj": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "rth_jc_kpw": 0.45,
+        "rth_ref": "heatsink",
+        "zth_foster": {
+          "r": [
+            0.05,
+            0.15,
+            0.2,
+            0.05
+          ],
+          "tau": [
+            0.0005,
+            0.005,
+            0.05,
+            0.3
+          ]
+        },
+        "package_class": "Example 1",
+        "ac_edge": "centre",
+        "topology": "half_bridge"
+      },
+      {
+        "id": "FICTIONAL-SIC-6P-C",
+        "vendor": "Example (fictional)",
+        "v_rating": 1200,
+        "kv_on": 1.0,
+        "kv_off": 1.0,
+        "kv_rr": 0.6,
+        "tech": "sic_mosfet",
+        "package_type": "sixpack",
+        "legs_per_module": 3,
+        "dims_mm": [
+          62.8,
+          56.7,
+          12.0
+        ],
+        "price": 250.0,
+        "i_nom_a": 75,
+        "i_rm_a": 150,
+        "tvj_op_max_c": 175,
+        "rds_on_mohm": {
+          "25": 8,
+          "150": 12,
+          "175": 13.4
+        },
+        "r_pkg_mohm": 0.8,
+        "vsd_v": {
+          "25": 4.5
+        },
+        "sw_tables": [
+          {
+            "tj_c": 25,
+            "v_ref": 800,
+            "i_a": [
+              30,
+              60,
+              120,
+              180
+            ],
+            "eon_mj": [
+              0.6,
+              0.9,
+              1.5,
+              2.1
+            ],
+            "eoff_mj": [
+              0.22,
+              0.34,
+              0.58,
+              0.82
+            ],
+            "err_mj": [
+              0.08,
+              0.11,
+              0.17,
+              0.23
+            ]
+          },
+          {
+            "tj_c": 175,
+            "v_ref": 800,
+            "i_a": [
+              30,
+              60,
+              120,
+              180
+            ],
+            "eon_mj": [
+              0.78,
+              1.26,
+              2.22,
+              3.18
+            ],
+            "eoff_mj": [
+              0.22,
+              0.34,
+              0.58,
+              0.82
+            ],
+            "err_mj": [
+              0.17,
+              0.29,
+              0.53,
+              0.77
+            ]
+          }
+        ],
+        "rth_jc_kpw": 0.6,
+        "rth_ref": "heatsink",
+        "package_class": "Example 2",
+        "ac_edge": "",
+        "topology": "sixpack"
+      }
+    ]
+  }
+}

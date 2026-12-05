@@ -1,0 +1,159 @@
+{
+  "tool": "switch-select",
+  "schema_version": 1,
+  "name": "<your design: what it is, and where the values came from>",
+  "inputs": {
+    "system": {
+      "v_dc": null,
+      "n_inverters": null,
+      "phases_per_inverter": null,
+      "f_sw_hz": null,
+      "t_dead_s": null
+    },
+    "loss_eval": {
+      "tj_c": null
+    },
+    "operating_points": {
+      "continuous": {
+        "i_ph_rms": null,
+        "m": null,
+        "pf": null
+      },
+      "peak": {
+        "i_ph_rms": null,
+        "m": null,
+        "pf": null
+      }
+    },
+    "transient": {
+      "i_ph_rms": null,
+      "duration_s": null,
+      "t_case_c": null,
+      "t_ref_offset_c": {
+        "case": null,
+        "heatsink": null,
+        "fluid": null
+      },
+      "tj_margin_c": null,
+      "modes": [
+        "rotating"
+      ],
+      "info_modes": [
+        "locked"
+      ],
+      "locked_duty": null,
+      "locked_duration_s": null,
+      "tau_ch_s": null,
+      "loss_at_tj": "iterate"
+    },
+    "cost": {
+      "currency": "",
+      "system_adders_per_w_loss": {},
+      "fixed_per_module": null
+    },
+    "die_screen": {
+      "require_i_rm": true,
+      "require_transient": true,
+      "min_i_nom_a": null,
+      "min_v_rating": null
+    },
+    "screens": {
+      "max_loss_w": null,
+      "max_array_length_mm": null,
+      "max_bbox_area_mm2": null,
+      "max_bom_cost": null
+    },
+    "pareto": {
+      "objectives": [
+        "loss_cont_w",
+        "bbox_area_mm2",
+        "bom_cost"
+      ],
+      "require_transient_pass": true
+    },
+    "package_outlines": [
+      {
+        "package_class": "",
+        "outline_length_mm": null,
+        "outline_width_mm": null,
+        "package_style": ""
+      }
+    ],
+    "layout_rules": [
+      {
+        "configuration": "half_bridge",
+        "ac_edge": "short",
+        "arrangement": "side_by_side",
+        "why": ""
+      },
+      {
+        "configuration": "half_bridge",
+        "ac_edge": "long",
+        "arrangement": "end_to_end",
+        "why": ""
+      },
+      {
+        "configuration": "half_bridge",
+        "ac_edge": "centre",
+        "arrangement": "pending",
+        "why": ""
+      },
+      {
+        "configuration": "sixpack",
+        "ac_edge": "",
+        "arrangement": "single",
+        "why": ""
+      }
+    ],
+    "devices": [
+      {
+        "id": "",
+        "vendor": "",
+        "tech": "sic_mosfet",
+        "package_type": "half_bridge",
+        "legs_per_module": null,
+        "dims_mm": [
+          null,
+          null,
+          null
+        ],
+        "price": null,
+        "v_rating": null,
+        "i_nom_a": null,
+        "i_rm_a": null,
+        "tvj_op_max_c": null,
+        "rds_on_mohm": {
+          "25": null,
+          "175": null
+        },
+        "r_pkg_mohm": null,
+        "vsd_v": {
+          "25": null,
+          "175": null
+        },
+        "sw_tables": [
+          {
+            "tj_c": null,
+            "v_ref": null,
+            "i_a": [],
+            "eon_mj": [],
+            "eoff_mj": [],
+            "err_mj": []
+          }
+        ],
+        "kv_on": null,
+        "kv_off": null,
+        "kv_rr": null,
+        "rth_jc_kpw": null,
+        "rth_ref": "heatsink",
+        "zth_curve": {
+          "t_s": [],
+          "z_kpw": []
+        },
+        "package_class": "",
+        "ac_edge": "",
+        "topology": ""
+      }
+    ]
+  }
+}

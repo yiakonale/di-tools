@@ -1,0 +1,34 @@
+{
+  "tolerance": {
+    "relative": 0.0001
+  },
+  "note": "computed by hand, see working.md; footprints are rounded to 0.1 mm2 by the tool, inside the tolerance",
+  "outputs": {
+    "FICTIONAL-SIC-HB-A.arrangement": "side_by_side",
+    "FICTIONAL-SIC-HB-A.array_length": 101.4,
+    "FICTIONAL-SIC-HB-A.array_width": 62.8,
+    "FICTIONAL-SIC-HB-A.footprint": 6367.92,
+    "FICTIONAL-SIC-HB-A.module_area": 12735.84,
+    "FICTIONAL-SIC-HB-A.bom_cost": 600.0,
+    "FICTIONAL-SIC-HB-A.static_pass": true,
+    "FICTIONAL-SIC-HB-A-LONG.arrangement": "end_to_end",
+    "FICTIONAL-SIC-HB-A-LONG.array_length": 188.4,
+    "FICTIONAL-SIC-HB-A-LONG.array_width": 33.8,
+    "FICTIONAL-SIC-HB-A-LONG.footprint": 6367.92,
+    "FICTIONAL-SIC-HB-A-LONG.static_pass": false,
+    "FICTIONAL-SIC-HB-A-CENTRE.arrangement": "pending",
+    "FICTIONAL-SIC-HB-A-CENTRE.static_pass": true,
+    "FICTIONAL-SIC-6P-C.arrangement": "single",
+    "FICTIONAL-SIC-6P-C.array_length": 62.8,
+    "FICTIONAL-SIC-6P-C.array_width": 56.7,
+    "FICTIONAL-SIC-6P-C.footprint": 3560.76,
+    "FICTIONAL-SIC-6P-C.module_area": 7121.52,
+    "FICTIONAL-SIC-6P-C.bom_cost": 500.0,
+    "FICTIONAL-SIC-6P-C.static_pass": true
+  },
+  "absent": [
+    "FICTIONAL-SIC-HB-A-CENTRE.array_length",
+    "FICTIONAL-SIC-HB-A-CENTRE.array_width",
+    "FICTIONAL-SIC-HB-A-CENTRE.footprint"
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yiakonale/di-tools/tools/switch-select/config.schema.json",
+  "title": "switch-select inputs",
+  "description": "The inputs of a switch-select config. Units: V, A, Hz, s, degC, mm, mOhm, mJ, K/W. Currents are phase quantities. The model and every field are described in MODEL.md.",
+  "type": "object",
+  "required": ["system", "loss_eval", "operating_points", "transient", "cost", "die_screen", "screens", "pareto",
+               "package_outlines", "layout_rules", "devices"],
+  "additionalProperties": false,
+  "properties": {
+    "system": {
+      "type": "object",
+      "required": ["v_dc", "n_inverters", "phases_per_inverter", "f_sw_hz", "t_dead_s"],
+      "additionalProperties": false,
+      "properties": {
+        "v_dc": { "type": "number", "exclusiveMinimum": 0, "description": "DC bus voltage [V]" },
+        "n_inverters": { "type": "integer", "minimum": 1 },
+        "phases_per_inverter": { "type": "integer", "minimum": 1 },
+        "f_sw_hz": { "type": "number", "exclusiveMinimum": 0, "description": "switching frequency [Hz]" },
+        "t_dead_s": { "type": "number", "minimum": 0, "description": "dead time [s]; SiC body-diode conduction" }
+      }
+    },
+    "loss_eval": {
+      "type": "object", "required": ["tj_c"], "additionalProperties": false,
+      "properties": { "tj_c": { "type": "number", "description": "junction temperature of the loss comparison [degC]" } }
+    },
+    "operating_points": {
+      "type": "object",
+      "description": "Named operating points; 'continuous' (the loss and Pareto objective) and 'peak' (m and pf of the rotating transient) are required.",
+      "required": ["continuous", "peak"],
+      "additionalProperties": { "$ref": "#/$defs/op" }
+    },
+    "transient": {
+      "type": "object",
+      "required": ["i_ph_rms", "duration_s", "t_case_c", "t_ref_offset_c", "tj_margin_c", "modes", "info_modes",
+                   "locked_duty", "locked_duration_s", "tau_ch_s", "loss_at_tj"],
+      "additionalProperties": false,
+      "properties": {
+        "i_ph_rms": { "type": "number", "exclusiveMinimum": 0, "description": "peak requirement [A rms]" },
+        "duration_s": { "type": "number", "exclusiveMinimum": 0, "description": "rotating overload duration [s]" },
+        "t_case_c": { "type": "number", "description": "heatsink or case temperature at the start of the event [degC]" },
+        "t_ref_offset_c": {
+          "type": "object", "required": ["case", "heatsink", "fluid"], "additionalProperties": false,
+          "properties": { "case": { "type": "number" }, "heatsink": { "type": "number" }, "fluid": { "type": "number" } },
+          "description": "added to t_case_c for devices whose R_th is referenced to this point [K]"
+        },
+        "tj_margin_c": { "type": "number", "minimum": 0 },
+        "modes": { "type": "array", "items": { "enum": ["rotating", "locked"] }, "minItems": 1, "uniqueItems": true,
+                   "description": "the transient cases that screen" },
+        "info_modes": { "type": "array", "items": { "enum": ["rotating", "locked"] }, "uniqueItems": true,
+                        "description": "transient cases reported for information" },
+        "locked_duty": { "type": "number", "minimum": 0, "maximum": 1 },
+        "locked_duration_s": { "type": "number", "exclusiveMinimum": 0 },
+        "tau_ch_s": { "type": "number", "exclusiveMinimum": 0, "description": "time constant of the case-to-heatsink layer of baseplate modules [s]" },
+        "loss_at_tj": { "enum": ["iterate", "max"] }
+      }
+    },
+    "cost": {
+      "type": "object", "required": ["currency", "system_adders_per_w_loss", "fixed_per_module"], "additionalProperties": false,
+      "properties": {
+        "currency": { "type": "string" },
+        "system_adders_per_w_loss": { "type": "object", "additionalProperties": { "type": "number" } },
+        "fixed_per_module": { "type": "number" }
+      }
+    },
+    "die_screen": {
+      "type": "object", "required": ["require_i_rm", "require_transient", "min_i_nom_a", "min_v_rating"], "additionalProperties": false,
+      "properties": {
+        "require_i_rm": { "type": "boolean" }, "require_transient": { "type": "boolean" },
+        "min_i_nom_a": { "type": "number", "minimum": 0 }, "min_v_rating": { "type": "number", "minimum": 0 }
+      }
+    },
+    "screens": {
+      "type": "object", "description": "optional maximums; null = off",
+      "required": ["max_loss_w", "max_array_length_mm", "max_bbox_area_mm2", "max_bom_cost"], "additionalProperties": false,
+      "properties": {
+        "max_loss_w": { "type": ["number", "null"] }, "max_array_length_mm": { "type": ["number", "null"] },
+        "max_bbox_area_mm2": { "type": ["number", "null"] }, "max_bom_cost": { "type": ["number", "null"] }
+      }
+    },
+    "pareto": {
+      "type": "object", "required": ["objectives", "require_transient_pass"], "additionalProperties": false,
+      "properties": {
+        "objectives": { "type": "array", "minItems": 2, "uniqueItems": true,
+                        "items": { "enum": ["loss_cont_w", "bbox_area_mm2", "area_mm2", "volume_cm3", "bom_cost", "system_cost"] } },
+        "require_transient_pass": { "type": "boolean" }
+      }
+    },
+    "package_outlines": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["package_class", "outline_length_mm", "outline_width_mm"],
+        "properties": {
+          "package_class": { "type": "string", "minLength": 1 },
+          "outline_length_mm": { "type": "number", "exclusiveMinimum": 0, "description": "clip to clip, along the mounting-clip axis" },
+          "outline_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "package_style": { "type": "string" }
+        }
+      }
+    },
+    "layout_rules": {
+      "type": "array",
+      "description": "The first rule whose configuration matches and whose ac_edge is empty or the device's picks the arrangement.",
+      "items": {
+        "type": "object", "required": ["configuration", "ac_edge", "arrangement"],
+        "properties": {
+          "configuration": { "enum": ["half_bridge", "sixpack"] },
+          "ac_edge": { "enum": ["", "short", "long", "centre"] },
+          "arrangement": { "enum": ["side_by_side", "end_to_end", "single", "pending"] },
+          "why": { "type": "string" }
+        }
+      }
+    },
+    "devices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/device" } }
+  },
+  "$defs": {
+    "op": {
+      "type": "object", "required": ["i_ph_rms", "m", "pf"], "additionalProperties": false,
+      "properties": {
+        "i_ph_rms": { "type": "number", "exclusiveMinimum": 0 },
+        "m": { "type": "number", "exclusiveMinimum": 0, "description": "modulation index (peak phase voltage / (Vdc/2))" },
+        "pf": { "type": "number", "minimum": -1, "maximum": 1, "description": "displacement power factor" }
+      }
+    },
+    "ttable": {
+      "description": "a value, or a table {junction temperature [degC]: value}, linearly interpolated and clamped at the ends",
+      "oneOf": [
+        { "type": "number" },
+        { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^-?[0-9]+(\\.[0-9]+)?$" },
+          "additionalProperties": { "type": "number" } }
+      ]
+    },
+    "swtable": {
+      "type": "object", "required": ["tj_c", "v_ref", "i_a", "eon_mj", "eoff_mj"],
+      "properties": {
+        "tj_c": { "type": "number" }, "v_ref": { "type": "number", "exclusiveMinimum": 0 },
+        "i_a": { "type": "array", "items": { "type": "number" }, "minItems": 2 },
+        "eon_mj": { "type": "array", "items": { "type": "number" } },
+        "eoff_mj": { "type": "array", "items": { "type": "number" } },
+        "err_mj": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "zth_foster": {
+      "type": "object", "required": ["r", "tau"],
+      "properties": { "r": { "type": "array", "items": { "type": "number" } }, "tau": { "type": "array", "items": { "type": "number" } } }
+    },
+    "zth_curve": {
+      "type": "object", "required": ["t_s", "z_kpw"],
+      "properties": { "t_s": { "type": "array", "items": { "type": "number" } }, "z_kpw": { "type": "array", "items": { "type": "number" } } }
+    },
+    "device": {
+      "type": "object",
+      "description": "One module, values per switch position from your own datasheet. Other fields (notes, the datasheet's name) are carried through.",
+      "required": ["id", "vendor", "tech", "package_type", "legs_per_module", "dims_mm", "price", "v_rating", "i_nom_a",
+                   "i_rm_a", "tvj_op_max_c", "sw_tables", "kv_on", "kv_off", "kv_rr", "rth_jc_kpw", "rth_ref"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "pattern": "^[^.]+$" },
+        "vendor": { "type": "string" },
+        "tech": { "enum": ["sic_mosfet", "si_igbt"] },
+        "package_type": { "enum": ["half_bridge", "sixpack"] },
+        "legs_per_module": { "type": "integer", "minimum": 1 },
+        "dims_mm": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3,
+                     "description": "body length, width, height" },
+        "price": { "type": "number", "minimum": 0, "description": "unit price, in cost.currency" },
+        "v_rating": { "type": "number", "exclusiveMinimum": 0 },
+        "i_nom_a": { "type": "number", "minimum": 0 },
+        "i_rm_a": { "type": "number", "minimum": 0, "description": "repetitive peak current [A]; 0 = not specified: the I_RM check is skipped" },
+        "tvj_op_max_c": { "type": "number" },
+        "sw_tables": { "type": "array", "items": { "$ref": "#/$defs/swtable" }, "minItems": 1 },
+        "kv_on": { "type": "number" }, "kv_off": { "type": "number" }, "kv_rr": { "type": "number" },
+        "rth_jc_kpw": { "type": "number", "exclusiveMinimum": 0 },
+        "rth_jc_diode_kpw": { "type": "number", "exclusiveMinimum": 0 },
+        "rth_ch_kpw": { "type": "number", "minimum": 0 }, "rth_ch_diode_kpw": { "type": "number", "minimum": 0 },
+        "rth_ref": { "enum": ["case", "heatsink", "fluid"] },
+        "zth_foster": { "$ref": "#/$defs/zth_foster" }, "zth_foster_diode": { "$ref": "#/$defs/zth_foster" },
+        "zth_curve": { "$ref": "#/$defs/zth_curve" }, "zth_curve_diode": { "$ref": "#/$defs/zth_curve" },
+        "rds_on_mohm": { "$ref": "#/$defs/ttable" }, "r_pkg_mohm": { "type": "number", "minimum": 0 },
+        "vsd_v": { "anyOf": [ { "$ref": "#/$defs/ttable" }, { "type": "null" } ],
+                   "description": "body-diode forward voltage [V]; null = not in the datasheet: dead-time loss isn't counted, with a warning" },
+        "vce0_v": { "$ref": "#/$defs/ttable" }, "rce_mohm": { "$ref": "#/$defs/ttable" },
+        "vf0_v": { "$ref": "#/$defs/ttable" }, "rf_mohm": { "$ref": "#/$defs/ttable" },
+        "package_class": { "type": "string" },
+        "ac_edge": { "enum": ["", "short", "long", "centre"] },
+        "topology": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "tech": { "const": "sic_mosfet" } } }, "then": { "required": ["rds_on_mohm", "vsd_v"] } },
+        { "if": { "properties": { "tech": { "const": "si_igbt" } } },
+          "then": { "required": ["vce0_v", "rce_mohm", "vf0_v", "rf_mohm", "rth_jc_diode_kpw"] } }
+      ]
+    }
+  }
+}

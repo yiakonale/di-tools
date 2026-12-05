@@ -1,35 +1,47 @@
-# switch-select (seed)
+# switch-select
 
-Screens power modules for a drive inverter: per-switch losses at the operating points, the junction
-temperature in a peak-current transient, the highest peak current each module survives, footprint and
-cost, a layout screen, and Pareto fronts over loss, footprint and cost.
+Screens power modules for a drive inverter. For each module it estimates:
 
-This is the seed: the model and the datasheet chart readers as they were used for one design study,
-before the tool is rebuilt on the di-tools contract (spec first, JSON config, results folder, golden
-cases). Until then it reads YAML and CSV and isn't listed by `pydi list`.
+- the losses and efficiency at the operating points;
+- the junction temperature in the peak-current event;
+- the highest peak current it survives, and its launch switching frequency;
+- the cost;
+- the outline of one inverter's module set.
+
+It then applies the screens and builds the Pareto fronts over loss, footprint and cost. The model and
+every input are in [`MODEL.md`](MODEL.md), which is the tool's spec.
 
 ```
 pip install -e "python[switch-select]"
-python -m pydi.tools.switch_select.sweep tools/switch-select/example/devices.yaml \
-    --config tools/switch-select/example/sweep_config.yaml --out results/
+pydi run switch-select tools/switch-select/example.json -o results/
 ```
 
 | Here | What |
 |---|---|
-| `devices.template.yaml` | One device, every field commented. Values per switch, from your own datasheet |
-| `example/` | Four clearly fictional devices, an illustrative config, a parts list and one layout rule |
+| `MODEL.md` | The spec: the model, the screens, the outputs |
+| `config.schema.json` | JSON Schema for the config's `inputs` |
+| `template.json` | A blank config, with one device |
+| `example.json` | Three clearly fictional parts (also golden case 1 and the default config) |
+| `golden/` | Two golden cases: config, expected results and the working, computed by hand from `MODEL.md` |
+| `devices.template.yaml`, `example/` | The YAML and CSV form for the sweep command line below |
 
 The code is in `python/src/pydi/tools/switch_select/`:
 
-- `sweep.py`: the model. SiC losses with synchronous rectification and dead time; IGBT losses from the
-  closed-form sine-PWM expressions; switching energy piecewise-linear in current and interpolated in
-  temperature, scaled with voltage; a rotating and a locked-rotor transient from the Zth curve or Foster
-  terms; the screens (repetitive peak current, transient Tj, rated current, voltage, layout); the peak
-  current each module survives (bisection on the transient check, capped by I_RM); Pareto fronts; plots.
-  `static_pass` is the screen without its two peak-dependent checks, so the verdict at any peak
-  requirement I is `static_pass and i_peak_cap_rms >= I`.
-- `extract/`: chart readers for datasheet PDFs (`pip install -e "python[extract]"`). `pdf_charts` reads
-  vector characteristic diagrams with axis calibration from the tick labels; `seg_charts` reads older
-  sheets that draw each curve as short segments; `raster_digitize` traces charts embedded as images.
+- `tool.py`: the tool on the contract. JSON inputs in; outputs keyed `<device id>.<quantity>`, each
+  with a "confirm by" note.
+- `sweep.py`: the model. It also has a command line that reads YAML device files and CSV part lists,
+  sweeps several switching frequencies, computes the peak-capability grid (`--grid`) and draws the
+  plots:
+
+  ```
+  python -m pydi.tools.switch_select.sweep tools/switch-select/example/devices.yaml \
+      --config tools/switch-select/example/sweep_config.yaml --out results/
+  ```
+
+- `extract/`: chart readers for datasheet PDFs (`pip install -e "python[extract]"`).
+  - `pdf_charts` reads vector characteristic diagrams, calibrating the axes from the tick labels.
+  - `seg_charts` reads older sheets that draw each curve as short segments.
+  - `raster_digitize` traces charts embedded as images.
+
   They return curves in data units. Matching curves to quantities and temperatures, and checking them
   against the datasheet tables, is left to your own build script, which holds the part data.
