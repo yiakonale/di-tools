@@ -1,0 +1,24 @@
+{
+  "tolerance": {
+    "relative": 0.0001
+  },
+  "note": "computed by working.py from MODEL.md's closed-form equations; see working.md",
+  "outputs": {
+    "FICTIONAL-SIC-HB-Q.tj_peak": 84.760231,
+    "FICTIONAL-SIC-HB-Q.peak_capability": 176.776695,
+    "FICTIONAL-SIC-HB-Q.peak_capability_limited_by": "I_RM",
+    "FICTIONAL-SIC-HB-Q.launch_fsw_max": 30.0,
+    "FICTIONAL-SIC-HB-Q.launch_fsw_note": "at or above",
+    "FICTIONAL-SIC-HB-Q.screen_pass": true,
+    "FICTIONAL-SIC-HB-Q.screen_fail": "",
+    "FICTIONAL-SIC-HB-Q.static_pass": true,
+    "FICTIONAL-SIC-HB-S.tj_peak": 84.760231,
+    "FICTIONAL-SIC-HB-S.peak_capability": 84.852814,
+    "FICTIONAL-SIC-HB-S.peak_capability_limited_by": "I_RM",
+    "FICTIONAL-SIC-HB-S.launch_fsw_max": 30.0,
+    "FICTIONAL-SIC-HB-S.launch_fsw_note": "at or above",
+    "FICTIONAL-SIC-HB-S.screen_pass": false,
+    "FICTIONAL-SIC-HB-S.screen_fail": "I_RM",
+    "FICTIONAL-SIC-HB-S.static_pass": true
+  }
+}

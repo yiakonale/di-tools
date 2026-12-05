@@ -22,7 +22,7 @@ pydi run switch-select tools/switch-select/example.json -o results/
 | `config.schema.json` | JSON Schema for the config's `inputs` |
 | `template.json` | A blank config, with one device |
 | `example.json` | Three clearly fictional parts (also golden case 1 and the default config) |
-| `golden/` | Two golden cases: config, expected results and the working, computed by hand from `MODEL.md` |
+| `golden/` | Four golden cases (losses; layout and cost; two peak-event cases): config, expected results and the working, computed by hand from `MODEL.md` |
 | `devices.template.yaml`, `example/` | The YAML and CSV form for the sweep command line below |
 
 The code is in `python/src/pydi/tools/switch_select/`:

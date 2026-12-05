@@ -370,7 +370,8 @@ def load_outlines(path):
 def array_geometry(dev, outlines, rules):
     """One inverter's module set: three half-bridges with the phase outputs on one line, or one
     six-pack. Returns arrangement, array length and width [mm] (length = the row the phase outputs lie along) and the
-    bounding-box area [mm^2]; NaN geometry for 'pending' or anything that can't be laid out (with a why)."""
+    bounding-box area [mm^2]; NaN geometry for 'pending' (a rule may still say so) or anything that can't be laid
+    out (with a why)."""
     nan = float("nan")
     out = {"arrangement": "", "array_length_mm": nan, "array_width_mm": nan, "bbox_area_mm2": nan,
            "outline_length_mm": nan, "outline_width_mm": nan, "package_style": "", "layout_rule": "", "why": ""}
@@ -394,7 +395,7 @@ def array_geometry(dev, outlines, rules):
     elif a == "single":
         length, width = max(L, W), min(L, W)
     else:
-        out["why"] = "layout: arrangement pending (AC in the middle), no array geometry"
+        out["why"] = "layout: arrangement pending, no array geometry"
         return out
     out.update(array_length_mm=round(length, 2), array_width_mm=round(width, 2), bbox_area_mm2=round(length * width, 1))
     return out
@@ -480,7 +481,7 @@ def evaluate(dev, cfg, fsw):
     reasons = []
     if ds.get("require_i_rm", True) and not row["i_rm_ok"]:
         reasons.append("I_RM")
-    if ds.get("require_transient", True) and not row["transient_pass"]:
+    if ds.get("require_transient", True) and not row["tj_margin_c"] >= cfg["transient"]["tj_margin_c"]:   # Tj only
         reasons.append("Tj")
     if ds.get("min_i_nom_a", 0) and not (row["i_nom_a"] >= ds["min_i_nom_a"]):
         reasons.append("I_nom")
@@ -513,6 +514,8 @@ def evaluate(dev, cfg, fsw):
         row["warnings"].append("no price, excluded from cost fronts")
     if not dev.get("zth_foster") and not dev.get("zth_curve"):
         row["warnings"].append("no Zth data, transient uses Rth (conservative)")
+    if dev["tech"] == "sic_mosfet" and not dev.get("vsd_v"):
+        row["warnings"].append("no V_SD given, dead-time loss not counted (optimistic)")
     row["rth_ref"] = dev.get("rth_ref", "case")
     row["tvj_op_max_c"] = dev["tvj_op_max_c"]
     row["vgs_on_v"] = dev.get("vgs_on_v")

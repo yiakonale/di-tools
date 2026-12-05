@@ -12,5 +12,5 @@ tools/<tool>/
 ```
 
 switch-select (Python) is the first tool on the contract. Its spec is `MODEL.md` rather than a half-page
-`spec.md`, because it is a screening model rather than a calculator. Its golden cases cover the closed-form
-parts (losses, geometry, cost). The MATLAB calculators follow, each from its spec.
+`spec.md`, because it is a screening model rather than a calculator. Its four golden cases cover the losses,
+geometry and cost, and the peak event (Tj, peak capability, launch frequency) on parts built to have closed forms. The MATLAB calculators follow, each from its spec.

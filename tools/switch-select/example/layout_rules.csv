@@ -1,5 +1,5 @@
 configuration,ac_edge,arrangement,why
 half_bridge,short,side_by_side,AC on a short side: three modules side by side
 half_bridge,long,end_to_end,AC on a long side: three modules end to end
-half_bridge,centre,pending,AC in the middle: no arrangement chosen
+half_bridge,middle,pending,AC in the middle: no arrangement chosen
 sixpack,,single,a six-pack is one module

@@ -105,7 +105,7 @@
         "type": "object", "required": ["configuration", "ac_edge", "arrangement"],
         "properties": {
           "configuration": { "enum": ["half_bridge", "sixpack"] },
-          "ac_edge": { "enum": ["", "short", "long", "centre"] },
+          "ac_edge": { "enum": ["", "short", "long", "middle"] },
           "arrangement": { "enum": ["side_by_side", "end_to_end", "single", "pending"] },
           "why": { "type": "string" }
         }
@@ -180,7 +180,7 @@
         "vce0_v": { "$ref": "#/$defs/ttable" }, "rce_mohm": { "$ref": "#/$defs/ttable" },
         "vf0_v": { "$ref": "#/$defs/ttable" }, "rf_mohm": { "$ref": "#/$defs/ttable" },
         "package_class": { "type": "string" },
-        "ac_edge": { "enum": ["", "short", "long", "centre"] },
+        "ac_edge": { "enum": ["", "short", "long", "middle"] },
         "topology": { "type": "string" }
       },
       "allOf": [

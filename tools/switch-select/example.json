@@ -109,7 +109,7 @@
       },
       {
         "configuration": "half_bridge",
-        "ac_edge": "centre",
+        "ac_edge": "middle",
         "arrangement": "pending",
         "why": "AC in the middle: no arrangement chosen"
       },

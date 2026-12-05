@@ -124,7 +124,7 @@ or "at or above" 30 kHz.
 ## Array geometry (one inverter)
 
 From the device's `package_class` (its outline) and `ac_edge` (where the phase-output terminals are:
-`short` side, `long` side or `centre`), the first matching layout rule picks the arrangement:
+`short` side, `long` side or `middle`), the first matching layout rule picks the arrangement:
 
 | Arrangement | Array length (phase outputs on one line) | Array width |
 |---|---|---|
@@ -141,7 +141,8 @@ gets no geometry and a warning.
 A part fails, with the reason in `screen_fail`, if:
 
 - I_RM < √2 × peak (`I_RM`), if `die_screen.require_i_rm`;
-- the screening transient's Tj is above Tvj,op max − margin (`Tj`), if `require_transient`;
+- the screening transient's Tj is above Tvj,op max − margin (`Tj`, the temperature alone), if
+  `require_transient`;
 - the rated current is below `min_i_nom_a` (`I_nom`);
 - the blocking voltage is below `min_v_rating` (`V`);
 - one of the optional maximums in `screens` is exceeded:
@@ -196,12 +197,18 @@ current, which is where the loss estimate leans hardest on the datasheet.
 
 ## Golden cases
 
-[`golden/`](golden/) holds two cases, each with the expected results worked out by hand from this file:
+[`golden/`](golden/) holds four cases, each with the expected results worked out by hand from this file:
 
 - `losses-three-parts`: three parts at one operating point. Its config is also the default config and
   `example.json`.
 - `layout-and-cost`: the array geometry, cost and the array-length screen.
+- `peak-single-rth`: the peak-event Tj, the Tj screen, the peak capability and the launch frequency.
+- `peak-baseplate-and-irm`: the fluid reference offset, the baseplate layer, the I_RM screen and the I_RM cap.
 
-The junction temperature and peak capability have no closed form (they come from a fixed-point
-iteration and a bisection over tabulated Zth data). They are checked instead by reproducing a full
-design study with the tool, a parity case kept with the study because its part data is private.
+In general the junction temperature and peak capability have no closed form: they come from a fixed-point
+iteration and a bisection over tabulated Zth data. Cases 3 and 4 use parts built so that they do: constant
+R_DS(on) and V_SD, switching energy proportional to current, and R_th alone (with the baseplate layer's
+exponential in case 4). The losses then don't depend on Tj, Tj is linear in the loss, and the current at the Tj
+limit solves a quadratic; the expected bisection result is the grid point below it. A full design study
+reproduced with the tool, a parity case kept with the study because its part data is private, checks the
+tabulated paths (Zth curves, Foster terms, temperature-dependent tables).

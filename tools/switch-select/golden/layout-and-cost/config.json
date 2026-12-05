@@ -109,7 +109,7 @@
       },
       {
         "configuration": "half_bridge",
-        "ac_edge": "centre",
+        "ac_edge": "middle",
         "arrangement": "pending",
         "why": "AC in the middle: no arrangement chosen"
       },
@@ -276,7 +276,7 @@
         "topology": "half_bridge"
       },
       {
-        "id": "FICTIONAL-SIC-HB-A-CENTRE",
+        "id": "FICTIONAL-SIC-HB-A-MIDDLE",
         "vendor": "Example (fictional)",
         "v_rating": 1200,
         "kv_on": 1.0,
@@ -349,7 +349,7 @@
           ]
         },
         "package_class": "Example 1",
-        "ac_edge": "centre",
+        "ac_edge": "middle",
         "topology": "half_bridge"
       },
       {

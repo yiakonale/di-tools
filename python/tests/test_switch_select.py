@@ -64,14 +64,14 @@ def test_array_geometry():
     outlines = {"P": {"package_class": "P", "outline_length_mm": "60", "outline_width_mm": "30"}}
     rules = [{"configuration": "half_bridge", "ac_edge": "short", "arrangement": "side_by_side", "why": ""},
              {"configuration": "half_bridge", "ac_edge": "long", "arrangement": "end_to_end", "why": ""},
-             {"configuration": "half_bridge", "ac_edge": "centre", "arrangement": "pending", "why": ""},
+             {"configuration": "half_bridge", "ac_edge": "middle", "arrangement": "pending", "why": ""},
              {"configuration": "sixpack", "ac_edge": "", "arrangement": "single", "why": ""}]
     hb = {"package_type": "half_bridge", "package_class": "P"}
     g = sweep.array_geometry({**hb, "ac_edge": "short"}, outlines, rules)
     assert (g["arrangement"], g["array_length_mm"], g["array_width_mm"], g["bbox_area_mm2"]) == ("side_by_side", 90, 60, 5400)
     g = sweep.array_geometry({**hb, "ac_edge": "long"}, outlines, rules)
     assert (g["array_length_mm"], g["array_width_mm"]) == (180, 30)
-    g = sweep.array_geometry({**hb, "ac_edge": "centre"}, outlines, rules)
+    g = sweep.array_geometry({**hb, "ac_edge": "middle"}, outlines, rules)
     assert g["arrangement"] == "pending" and math.isnan(g["bbox_area_mm2"]) and "pending" in g["why"]
     g = sweep.array_geometry({**hb}, outlines, rules)                       # an AC edge not read: no rule, no geometry
     assert g["arrangement"] == "" and "no arrangement rule" in g["why"]

@@ -127,10 +127,7 @@ def run(inputs: Mapping[str, Any]) -> dict:
                 o = _out(r[k], unit.format(cur=cur), conf)
                 if o is not None:
                     outputs[f"{r['id']}.{name.format(op=op) if op else name}"] = o
-        warnings += [f"{r['id']}: {w}" for w in r["warnings"].split("; ") if w]
-    for d in inputs["devices"]:
-        if d["tech"] == "sic_mosfet" and d.get("vsd_v") is None:
-            warnings.append(f"{d['id']}: no V_SD given, dead-time loss not counted (optimistic)")
+        warnings += [f"{r['id']}: {w}" for w in r["warnings"].split("; ") if w]   # includes "no V_SD given"
 
     passing = [r for r in rows if r["screen_pass"]]
     outputs["summary.n_devices"] = _out(len(rows), "", "screen")
