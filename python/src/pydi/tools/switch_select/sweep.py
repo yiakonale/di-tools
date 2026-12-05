@@ -18,7 +18,8 @@ frequency x temperature grid of the config's peak_grid block, in parallel, into 
 Optional config entries (paths relative to the config file):
     parts: a CSV with one row per device_id; its topology, package_class, ac_edge and
            dies_per_switch_separate_gates columns are added to each device, and its first unit_price* column is
-           checked against the device file's price.
+           checked against the device file's price. A non-empty exclude column
+           leaves the part out of the sweep (its text gives the reason).
     layout.outlines: a CSV (package_class, outline_length_mm, outline_width_mm, ...): the clip-to-clip
            outline of one module.
     layout.rules: a CSV (configuration, ac_edge, arrangement, why). The first rule whose configuration
@@ -889,7 +890,13 @@ def main():
         devs += yaml.safe_load(open(f, encoding="utf-8"))["devices"]
     here = os.path.dirname(os.path.abspath(a.config))
     if cfg.get("parts"):
-        apply_parts(devs, load_parts(os.path.join(here, cfg["parts"])))
+        parts = load_parts(os.path.join(here, cfg["parts"]))
+        apply_parts(devs, parts)
+        # a non-empty exclude column takes the part out of the sweep; its text is the reason
+        out = [d["id"] for d in devs if (parts.get(d["id"]) or {}).get("exclude", "").strip()]
+        if out:
+            print(f"[exclude] {len(out)} parts excluded by the parts list: {', '.join(out)}", file=sys.stderr)
+            devs = [d for d in devs if d["id"] not in out]
     lay = cfg.get("layout") or {}
     cfg["_layout_rules"] = load_layout_rules(os.path.join(here, lay["rules"])) if lay.get("rules") else []
     cfg["_outlines"] = load_outlines(os.path.join(here, lay["outlines"])) if lay.get("outlines") else {}
